@@ -1,17 +1,43 @@
-# history_app
+# عالم مستدام (Sustainable World)
 
-A new Flutter project.
+تطبيق فلاتر للتوعية بالاستدامة، أُنشئ ضمن واجب BTEC الوحدة 7 (تطوير تطبيقات الهاتف المحمول).
 
-## Getting Started
+## الميزات
 
-This project is a starting point for a Flutter application.
+- **تعلّم:** ست قضايا استدامة عالمية (تغيّر المناخ، ندرة المياه، التلوث البلاستيكي، الغابات والتنوع الحيوي، الطاقة، النفايات وهدر الغذاء) مع حقائق، وما يمكن فعله عالميًا وما يمكن لكل فرد فعله.
+- **فيديو:** فيديو عن أهمية الاستدامة يُشغَّل داخل التطبيق (يوتيوب).
+- **اللعبة:** 10 أسئلة اختيار من متعدد تُسحب عشوائيًا من بنك من 20 سؤالًا، مع تتبّع النتيجة، وتصفيق عند الإجابة الصحيحة، وأصوات للخطأ والنهاية، ورسوم متحركة، وحفظ أفضل نتيجة على الجهاز.
+- واجهة عربية (من اليمين إلى اليسار) تتكيف مع الهاتف والتابلت والويب (شريط سفلي أو شريط جانبي).
 
-A few resources to get you started if this is your first Flutter project:
+## التشغيل
 
-- [Learn Flutter](https://docs.flutter.dev/get-started/learn-flutter)
-- [Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Flutter learning resources](https://docs.flutter.dev/reference/learning-resources)
+```bash
+flutter pub get
+flutter run
+```
 
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+لتشغيل الاختبارات:
+
+```bash
+flutter test
+```
+
+## هيكل المشروع
+
+| المسار | الوصف |
+| --- | --- |
+| `lib/main.dart` | نقطة البداية والثيم واللغة العربية |
+| `lib/data/` | النماذج (`models.dart`) والقضايا (`issues.dart`) وبنك الأسئلة (`questions.dart`) |
+| `lib/services/` | الأصوات (`sound_service.dart`) وحفظ النتائج (`score_store.dart`) |
+| `lib/screens/` | الشاشات: الرئيسية، تعلّم، فيديو، اللعبة، النتيجة |
+| `assets/sounds/` | ملفات الصوت (تصفيق، خطأ، انتهاء، نقر) |
+| `test/widget_test.dart` | اختبارات الوحدة والواجهة |
+
+## تغيير الفيديو
+
+عدّل الثابت `kSustainabilityVideoId` في `lib/data/issues.dart` إلى معرّف أي فيديو يوتيوب آخر.
+
+## ملاحظات
+
+- الفيديو المضمَّن مدعوم على أندرويد وiOS وmacOS والويب؛ على ويندوز ولينكس يظهر زر لفتح الفيديو في المتصفح.
+- تحتاج الأجهزة إلى اتصال بالإنترنت لتشغيل الفيديو فقط؛ بقية التطبيق يعمل دون اتصال.
