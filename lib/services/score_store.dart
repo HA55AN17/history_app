@@ -7,9 +7,9 @@ import '../data/models.dart';
 class ScoreStore {
   ScoreStore._();
 
-  static const _kBest = 'best_score';
-  static const _kGames = 'games_played';
-  static const _kTotal = 'total_correct';
+  static const _kBest = 'heritage_best_score';
+  static const _kGames = 'heritage_games_played';
+  static const _kTotal = 'heritage_total_correct';
 
   /// تستمع إليها الشاشة الرئيسية لتحديث الإحصائيات مباشرة.
   static final ValueNotifier<ScoreStats> stats =

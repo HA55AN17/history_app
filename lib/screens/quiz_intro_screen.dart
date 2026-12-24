@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../data/models.dart';
 import '../data/questions.dart';
+import '../services/haptic_service.dart';
 import '../services/score_store.dart';
 import '../services/sound_service.dart';
 import '../widgets/centered_body.dart';
@@ -22,10 +23,16 @@ class QuizIntroScreen extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
             const SizedBox(height: 12),
-            Icon(Icons.psychology_alt, size: 96, color: scheme.primary),
+            ClipRRect(
+              borderRadius: BorderRadius.circular(20),
+              child: Image.asset(
+                'assets/images/jerash.png',
+                excludeFromSemantics: true,
+              ),
+            ),
             const SizedBox(height: 12),
             Text(
-              'هل أنت جاهز للتحدّي؟',
+              'كم تعرف عن تاريخ الأردن؟',
               textAlign: TextAlign.center,
               style: Theme.of(context)
                   .textTheme
@@ -34,8 +41,8 @@ class QuizIntroScreen extends StatelessWidget {
             ),
             const SizedBox(height: 12),
             Text(
-              'ستجيب عن $kQuestionsPerGame أسئلة بسيطة متعددة الخيارات عن الاستدامة. '
-              'ستسمع تصفيقًا عند كل إجابة صحيحة، وفي النهاية ستعرف نتيجتك.',
+              'أجب عن $kQuestionsPerGame أسئلة اختيار من متعدد. ستسمع تصفيقًا عند كل '
+              'إجابة صحيحة، ويهتز الهاتف مع كل إجابة، ثم تظهر نتيجتك في النهاية.',
               textAlign: TextAlign.center,
               style: const TextStyle(height: 1.6),
             ),
@@ -58,7 +65,18 @@ class QuizIntroScreen extends StatelessWidget {
                 ),
               ),
             ),
-            const SizedBox(height: 24),
+            const SizedBox(height: 12),
+            _ToggleTile(
+              icon: Icons.volume_up_outlined,
+              label: 'الأصوات',
+              notifier: SoundService.instance.enabled,
+            ),
+            _ToggleTile(
+              icon: Icons.vibration,
+              label: 'الاهتزاز',
+              notifier: HapticService.instance.enabled,
+            ),
+            const SizedBox(height: 16),
             FilledButton.icon(
               style: FilledButton.styleFrom(
                 padding: const EdgeInsets.symmetric(vertical: 16),
@@ -67,7 +85,7 @@ class QuizIntroScreen extends StatelessWidget {
               onPressed: () {
                 SoundService.instance.play(Sfx.tap);
                 Navigator.of(context).push(
-                  MaterialPageRoute(builder: (_) => const QuizScreen()),
+                  MaterialPageRoute<void>(builder: (_) => const QuizScreen()),
                 );
               },
               icon: const Icon(Icons.play_arrow),
@@ -75,6 +93,32 @@ class QuizIntroScreen extends StatelessWidget {
             ),
           ],
         ),
+      ),
+    );
+  }
+}
+
+/// مفتاح تشغيل وإيقاف مرتبط بإعداد من إعدادات اللعبة.
+class _ToggleTile extends StatelessWidget {
+  final IconData icon;
+  final String label;
+  final ValueNotifier<bool> notifier;
+
+  const _ToggleTile({
+    required this.icon,
+    required this.label,
+    required this.notifier,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return ValueListenableBuilder<bool>(
+      valueListenable: notifier,
+      builder: (context, on, _) => SwitchListTile(
+        secondary: Icon(icon),
+        title: Text(label),
+        value: on,
+        onChanged: (value) => notifier.value = value,
       ),
     );
   }

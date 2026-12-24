@@ -9,12 +9,14 @@ class ResultScreen extends StatelessWidget {
   final int score;
   final int total;
   final ScoreStats stats;
+  final bool isNewBest;
 
   const ResultScreen({
     super.key,
     required this.score,
     required this.total,
     required this.stats,
+    this.isNewBest = false,
   });
 
   ({String title, String message, IconData icon, Color color}) get _tier {
@@ -22,7 +24,7 @@ class ResultScreen extends StatelessWidget {
     if (ratio >= 0.9) {
       return (
         title: 'ممتاز!',
-        message: 'أنت بطل الاستدامة! معلوماتك رائعة، شاركها مع أصدقائك وعائلتك.',
+        message: 'أنت حارس الذاكرة! تعرف تاريخ بلدك جيدًا، فانقله إلى أصدقائك وعائلتك.',
         icon: Icons.emoji_events,
         color: const Color(0xFFF9A825),
       );
@@ -30,7 +32,7 @@ class ResultScreen extends StatelessWidget {
     if (ratio >= 0.7) {
       return (
         title: 'جيد جدًا',
-        message: 'نتيجة رائعة! أنت على الطريق الصحيح، راجع قسم "تعلّم" لتصل إلى العلامة الكاملة.',
+        message: 'أنت مستكشف متمكن. راجع قسم المواقع لتصل إلى العلامة الكاملة.',
         icon: Icons.thumb_up,
         color: const Color(0xFF2E7D32),
       );
@@ -38,14 +40,14 @@ class ResultScreen extends StatelessWidget {
     if (ratio >= 0.5) {
       return (
         title: 'جيد',
-        message: 'بداية جيدة. شاهد الفيديو وتصفّح القضايا ثم جرّب مرة أخرى.',
-        icon: Icons.eco,
+        message: 'بداية جيدة. اقرأ عن المواقع التي أخطأت فيها، ثم جرّب مرة أخرى.',
+        icon: Icons.explore,
         color: const Color(0xFF0288D1),
       );
     }
     return (
       title: 'حاول مجددًا',
-      message: 'لا بأس! تعلّم من قسم "تعلّم" والفيديو، وسترى تحسنًا في المرة القادمة.',
+      message: 'ابدأ بقسم المواقع والفيلم القصير، وستعرف إجابات أكثر في المرة القادمة.',
       icon: Icons.refresh,
       color: const Color(0xFFE64A19),
     );
@@ -54,7 +56,6 @@ class ResultScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final tier = _tier;
-    final newBest = score == stats.best && score > 0;
 
     return Scaffold(
       appBar: AppBar(
@@ -93,7 +94,7 @@ class ResultScreen extends StatelessWidget {
                         children: [
                           Icon(tier.icon, color: tier.color, size: 36),
                           Text(
-                            '$score / $total',
+                            '$score/$total',
                             style: Theme.of(context)
                                 .textTheme
                                 .headlineMedium
@@ -120,7 +121,7 @@ class ResultScreen extends StatelessWidget {
                 textAlign: TextAlign.center,
                 style: const TextStyle(height: 1.6),
               ),
-              if (newBest) ...[
+              if (isNewBest) ...[
                 const SizedBox(height: 12),
                 const Center(
                   child: Chip(
@@ -150,7 +151,7 @@ class ResultScreen extends StatelessWidget {
                   padding: const EdgeInsets.symmetric(vertical: 14),
                 ),
                 onPressed: () => Navigator.of(context).pushReplacement(
-                  MaterialPageRoute(builder: (_) => const QuizScreen()),
+                  MaterialPageRoute<void>(builder: (_) => const QuizScreen()),
                 ),
                 icon: const Icon(Icons.replay),
                 label: const Text('العب مرة أخرى'),
@@ -161,8 +162,8 @@ class ResultScreen extends StatelessWidget {
                   padding: const EdgeInsets.symmetric(vertical: 14),
                 ),
                 onPressed: () => Navigator.of(context).pop(),
-                icon: const Icon(Icons.home),
-                label: const Text('العودة للرئيسية'),
+                icon: const Icon(Icons.arrow_back),
+                label: const Text('العودة'),
               ),
             ],
           ),

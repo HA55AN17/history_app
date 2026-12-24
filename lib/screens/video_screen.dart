@@ -1,12 +1,12 @@
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
-import 'package:url_launcher/url_launcher.dart';
 import 'package:youtube_player_iframe/youtube_player_iframe.dart';
 
-import '../data/issues.dart';
+import '../data/sites.dart';
+import '../services/link_service.dart';
 import '../widgets/centered_body.dart';
 
-/// شاشة الفيديو: تعرض فيديو عن أهمية الاستدامة داخل التطبيق.
+/// شاشة الفيديو: تعرض فيلمًا قصيرًا عن البترا داخل التطبيق.
 /// على المنصات التي لا تدعم التضمين (ويندوز / لينكس) يظهر زر لفتح الفيديو في المتصفح.
 class VideoScreen extends StatefulWidget {
   const VideoScreen({super.key});
@@ -18,7 +18,7 @@ class VideoScreen extends StatefulWidget {
 class _VideoScreenState extends State<VideoScreen> {
   YoutubePlayerController? _controller;
 
-  static const _videoUrl = 'https://www.youtube.com/watch?v=$kSustainabilityVideoId';
+  static const _videoUrl = 'https://www.youtube.com/watch?v=$kHeritageVideoId';
 
   bool get _embedSupported =>
       kIsWeb ||
@@ -33,7 +33,7 @@ class _VideoScreenState extends State<VideoScreen> {
     super.initState();
     if (_embedSupported) {
       _controller = YoutubePlayerController.fromVideoId(
-        videoId: kSustainabilityVideoId,
+        videoId: kHeritageVideoId,
         autoPlay: false,
         params: const YoutubePlayerParams(
           showFullscreenButton: true,
@@ -49,17 +49,7 @@ class _VideoScreenState extends State<VideoScreen> {
     super.dispose();
   }
 
-  Future<void> _openExternally() async {
-    final ok = await launchUrl(
-      Uri.parse(_videoUrl),
-      mode: LaunchMode.externalApplication,
-    );
-    if (!ok && mounted) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('تعذّر فتح الفيديو. تحقق من الاتصال بالإنترنت.')),
-      );
-    }
-  }
+  void _openExternally() => openLink(context, Uri.parse(_videoUrl));
 
   @override
   Widget build(BuildContext context) {
@@ -72,14 +62,14 @@ class _VideoScreenState extends State<VideoScreen> {
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
             Text(
-              'لماذا الاستدامة مهمة؟',
+              'لماذا نحافظ على التراث؟',
               style: Theme.of(context)
                   .textTheme
                   .titleLarge
                   ?.copyWith(fontWeight: FontWeight.bold),
             ),
             const SizedBox(height: 4),
-            const Text(kSustainabilityVideoTitle),
+            const Text(kHeritageVideoTitle),
             const SizedBox(height: 12),
             ClipRRect(
               borderRadius: BorderRadius.circular(16),
@@ -123,12 +113,12 @@ class _VideoScreenState extends State<VideoScreen> {
                     style: TextStyle(fontWeight: FontWeight.bold, fontSize: 16),
                   ),
                   SizedBox(height: 8),
-                  _Bullet('معنى الاستدامة ولماذا تؤثر في حياتنا اليومية.'),
-                  _Bullet('كيف يرتبط تغيّر المناخ بسلوكنا واستهلاكنا.'),
-                  _Bullet('خطوات بسيطة يستطيع كل شخص القيام بها لتقليل أثره على البيئة.'),
+                  _Bullet('كيف كانت البترا ملتقى للقوافل بين الجزيرة العربية ومصر وبلاد الشام.'),
+                  _Bullet('كيف بُني نصف المدينة ونُحت نصفها الآخر في الصخر.'),
+                  _Bullet('لماذا يستحق هذا المكان أن نحميه للأجيال القادمة.'),
                   SizedBox(height: 8),
                   Text(
-                    'بعد المشاهدة، جرّب لعبة الاستدامة لتختبر معلوماتك!',
+                    'بعد المشاهدة، جرّب لعبة التاريخ لتختبر معلوماتك.',
                     style: TextStyle(height: 1.5),
                   ),
                 ],
@@ -154,7 +144,7 @@ class _Bullet extends StatelessWidget {
         children: [
           const Padding(
             padding: EdgeInsets.only(top: 4),
-            child: Icon(Icons.eco, size: 16, color: Color(0xFF2E7D32)),
+            child: Icon(Icons.account_balance, size: 16, color: Color(0xFF9C432B)),
           ),
           const SizedBox(width: 8),
           Expanded(child: Text(text, style: const TextStyle(height: 1.5))),

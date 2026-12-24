@@ -2,24 +2,40 @@ import 'dart:math';
 
 import 'package:flutter/material.dart';
 
-/// قضية استدامة تُعرض في شاشة "تعلّم".
-class SustainabilityIssue {
-  final String title;
-  final IconData icon;
-  final Color color;
-  final String summary;
-  final List<String> facts;
-  final List<String> globalActions;
-  final List<String> personalActions;
+/// موقع أثري يُعرض في شاشة "المواقع".
+class HeritageSite {
+  final String name;
 
-  const SustainabilityIssue({
-    required this.title,
-    required this.icon,
+  /// مسار الرسم داخل assets/images.
+  final String image;
+  final Color color;
+  final String era;
+  final String governorate;
+  final String summary;
+  final List<String> history;
+  final List<String> importance;
+  final List<String> threats;
+  final List<String> howToHelp;
+
+  /// نص البحث المستخدم لفتح الموقع في تطبيق الخرائط.
+  final String mapQuery;
+  final String sourceName;
+  final String sourceUrl;
+
+  const HeritageSite({
+    required this.name,
+    required this.image,
     required this.color,
+    required this.era,
+    required this.governorate,
     required this.summary,
-    required this.facts,
-    required this.globalActions,
-    required this.personalActions,
+    required this.history,
+    required this.importance,
+    required this.threats,
+    required this.howToHelp,
+    required this.mapQuery,
+    required this.sourceName,
+    required this.sourceUrl,
   });
 }
 

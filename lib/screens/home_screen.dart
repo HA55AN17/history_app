@@ -1,63 +1,75 @@
 import 'package:flutter/material.dart';
 
 import '../data/models.dart';
+import '../data/questions.dart';
 import '../services/score_store.dart';
 import '../widgets/centered_body.dart';
 
 class HomeScreen extends StatelessWidget {
-  /// يُستدعى للانتقال إلى تبويب آخر (1 = تعلّم، 2 = فيديو، 3 = اللعبة).
+  /// يُستدعى للانتقال إلى تبويب آخر (1 = المواقع، 2 = فيديو، 3 = اللعبة).
   final ValueChanged<int> onNavigate;
 
   const HomeScreen({super.key, required this.onNavigate});
 
   @override
   Widget build(BuildContext context) {
-    final scheme = Theme.of(context).colorScheme;
-
     return SingleChildScrollView(
       child: CenteredBody(
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            // بطاقة الترحيب
-            Container(
-              padding: const EdgeInsets.all(20),
-              decoration: BoxDecoration(
-                borderRadius: BorderRadius.circular(24),
-                gradient: LinearGradient(
-                  begin: Alignment.topRight,
-                  end: Alignment.bottomLeft,
-                  colors: [scheme.primary, const Color(0xFF66BB6A)],
-                ),
-              ),
-              child: Row(
+            // بطاقة الترحيب: رسم البترا مع نص فوق تدرّج داكن ليبقى مقروءًا.
+            ClipRRect(
+              borderRadius: BorderRadius.circular(24),
+              child: Stack(
                 children: [
-                  const Icon(Icons.public, size: 72, color: Colors.white),
-                  const SizedBox(width: 16),
-                  Expanded(
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Text(
-                          'مرحبًا بك في عالم مستدام',
-                          style: Theme.of(context)
-                              .textTheme
-                              .titleLarge
-                              ?.copyWith(
-                                color: Colors.white,
-                                fontWeight: FontWeight.bold,
-                              ),
+                  Positioned.fill(
+                    child: Image.asset(
+                      'assets/images/petra.png',
+                      fit: BoxFit.cover,
+                      excludeFromSemantics: true,
+                    ),
+                  ),
+                  const Positioned.fill(
+                    child: DecoratedBox(
+                      decoration: BoxDecoration(
+                        gradient: LinearGradient(
+                          begin: Alignment.topCenter,
+                          end: Alignment.bottomCenter,
+                          colors: [Color(0x003B1710), Color(0xF03B1710)],
+                          stops: [0.1, 0.72],
                         ),
-                        const SizedBox(height: 8),
-                        Text(
-                          'تعرّف على قضايا الاستدامة حول العالم، وكيف يمكننا '
-                          'جميعًا أن نساهم في حلّها.',
-                          style: Theme.of(context)
-                              .textTheme
-                              .bodyMedium
-                              ?.copyWith(color: Colors.white),
-                        ),
-                      ],
+                      ),
+                    ),
+                  ),
+                  Padding(
+                    padding: const EdgeInsets.fromLTRB(20, 150, 20, 20),
+                    child: SizedBox(
+                      width: double.infinity,
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(
+                            'لكل حجر حكاية',
+                            style: Theme.of(context)
+                                .textTheme
+                                .headlineSmall
+                                ?.copyWith(
+                                  color: Colors.white,
+                                  fontWeight: FontWeight.bold,
+                                ),
+                          ),
+                          const SizedBox(height: 6),
+                          Text(
+                            'اكتشف قصص المواقع الأثرية في الأردن، وتعلّم كيف '
+                            'تساعد في حمايتها.',
+                            style: Theme.of(context)
+                                .textTheme
+                                .bodyLarge
+                                ?.copyWith(color: Colors.white, height: 1.5),
+                          ),
+                        ],
+                      ),
                     ),
                   ),
                 ],
@@ -75,7 +87,7 @@ class HomeScreen extends StatelessWidget {
                       child: _StatTile(
                         icon: Icons.emoji_events,
                         label: 'أفضل نتيجة',
-                        value: '${stats.best} / 10',
+                        value: '${stats.best}/$kQuestionsPerGame',
                       ),
                     ),
                     const SizedBox(width: 12),
@@ -93,24 +105,24 @@ class HomeScreen extends StatelessWidget {
             const SizedBox(height: 16),
 
             _FeatureCard(
-              icon: Icons.menu_book,
-              color: const Color(0xFF2E7D32),
-              title: 'تعلّم',
-              subtitle: 'قضايا الاستدامة في العالم وما يمكن فعله لمعالجتها.',
+              icon: Icons.account_balance,
+              color: const Color(0xFF9C432B),
+              title: 'اكتشف المواقع',
+              subtitle: 'ستة مواقع أثرية: قصتها وأهميتها وما يهددها.',
               onTap: () => onNavigate(1),
             ),
             _FeatureCard(
               icon: Icons.play_circle,
-              color: const Color(0xFF0288D1),
-              title: 'شاهد',
-              subtitle: 'فيديو يوضّح أهمية الاستدامة ولماذا تهمّنا جميعًا.',
+              color: const Color(0xFF3F7F93),
+              title: 'شاهد الفيلم',
+              subtitle: 'فيلم قصير بالعربية عن مدينة البترا.',
               onTap: () => onNavigate(2),
             ),
             _FeatureCard(
               icon: Icons.quiz,
-              color: const Color(0xFFF9A825),
-              title: 'العب',
-              subtitle: 'اختبر معلوماتك بعشرة أسئلة واحصل على نتيجتك.',
+              color: const Color(0xFFB7791F),
+              title: 'العب واختبر معلوماتك',
+              subtitle: 'عشرة أسئلة عن تاريخ الأردن، ثم تظهر نتيجتك.',
               onTap: () => onNavigate(3),
             ),
           ],
@@ -217,7 +229,7 @@ class _FeatureCard extends StatelessWidget {
                     ],
                   ),
                 ),
-                const Icon(Icons.chevron_left),
+                const Icon(Icons.chevron_right),
               ],
             ),
           ),

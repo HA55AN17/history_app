@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../data/models.dart';
 import '../data/questions.dart';
+import '../services/haptic_service.dart';
 import '../services/score_store.dart';
 import '../services/sound_service.dart';
 import '../widgets/centered_body.dart';
@@ -20,6 +21,7 @@ class _QuizScreenState extends State<QuizScreen> {
   int _index = 0;
   int _score = 0;
   int? _selected;
+  bool _finishing = false;
 
   Question get _question => _questions[_index];
   bool get _answered => _selected != null;
@@ -39,6 +41,7 @@ class _QuizScreenState extends State<QuizScreen> {
       if (correct) _score++;
     });
     SoundService.instance.play(correct ? Sfx.correct : Sfx.wrong);
+    HapticService.instance.answer(correct: correct);
   }
 
   Future<void> _next() async {
@@ -49,15 +52,20 @@ class _QuizScreenState extends State<QuizScreen> {
       });
       return;
     }
+    // يمنع تسجيل النتيجة مرتين إذا ضُغط الزر أكثر من مرة.
+    if (_finishing) return;
+    _finishing = true;
+    final isNewBest = _score > ScoreStore.stats.value.best;
     final stats = await ScoreStore.record(_score);
     SoundService.instance.play(Sfx.finish);
     if (!mounted) return;
     Navigator.of(context).pushReplacement(
-      MaterialPageRoute(
+      MaterialPageRoute<void>(
         builder: (_) => ResultScreen(
           score: _score,
           total: _questions.length,
           stats: stats,
+          isNewBest: isNewBest,
         ),
       ),
     );
@@ -130,6 +138,7 @@ class _QuizScreenState extends State<QuizScreen> {
               // الخيارات
               for (var i = 0; i < q.options.length; i++)
                 _OptionTile(
+                  key: ValueKey('option_$i'),
                   text: q.options[i],
                   state: _stateFor(i),
                   onTap: () => _choose(i),
@@ -153,7 +162,7 @@ class _QuizScreenState extends State<QuizScreen> {
                     padding: const EdgeInsets.symmetric(vertical: 14),
                   ),
                   onPressed: _next,
-                  icon: Icon(_isLast ? Icons.flag : Icons.arrow_back),
+                  icon: Icon(_isLast ? Icons.flag : Icons.arrow_forward),
                   label: Text(_isLast ? 'عرض النتيجة' : 'السؤال التالي'),
                 ),
               ],
@@ -180,6 +189,7 @@ class _OptionTile extends StatelessWidget {
   final VoidCallback onTap;
 
   const _OptionTile({
+    super.key,
     required this.text,
     required this.state,
     required this.onTap,
